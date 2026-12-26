@@ -3,191 +3,286 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EduBot – Prototipo</title>
+<title>EduBot – Prototipo final</title>
 <style>
-:root{--bg:#f3f1ec;--card:#fff;--ink:#1d2b2a;--mut:#5f6f6d;--line:#d9d5cb;--main:#0f6b5c;--main-d:#0a4d42;--bub:#dcf3e4;--err:#b3261e;--ok:#1b7a43;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#141a19;--card:#1e2726;--ink:#e8efee;--mut:#9fb1ae;--line:#33423f;--main:#3fb59f;--main-d:#2e9582;--bub:#1f4a3c;--err:#ff8a80;--ok:#6fd49a;color-scheme:dark}}
+:root{--bg:#f3f1ec;--card:#fff;--ink:#1d2b2a;--mut:#566563;--line:#d9d5cb;--main:#0f6b5c;--main-d:#0a4d42;--on:#fff;--bub:#dcf3e4;--err:#b3261e;--ok:#1b7a43;--hl:#c77700;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141a19;--card:#1e2726;--ink:#e8efee;--mut:#9fb1ae;--line:#33423f;--main:#3fb59f;--main-d:#5cc9b4;--on:#0b1f1b;--bub:#1f4a3c;--err:#ff8a80;--ok:#6fd49a;--hl:#ffb74d;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Trebuchet MS",Verdana,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
 header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 h1{font-size:1.25rem;margin:0}
 h2{font-size:1.05rem;margin:0 0 10px}
-nav{display:flex;gap:6px}
-nav button{padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer;font:inherit}
-nav button[aria-selected=true]{background:var(--main);color:#fff;border-color:var(--main)}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{padding:10px 14px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer;font:inherit}
+nav button[aria-selected=true]{background:var(--main);color:var(--on);border-color:var(--main)}
 main{max-width:860px;margin:0 auto;padding:20px}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
 .note{color:var(--mut);font-size:.85rem;margin:0 0 14px}
 .phone{max-width:380px;margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
-.phone-h{background:var(--main);color:#fff;padding:10px 14px;font-weight:bold}
-.msgs{height:340px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.m{max-width:85%;padding:8px 11px;border-radius:10px;font-size:.92rem;white-space:pre-wrap}
+.phone-h{background:var(--main);color:var(--on);padding:10px 14px;font-weight:bold}
+.msgs{height:300px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:8px 11px;border-radius:10px;font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .bot{background:var(--bub);align-self:flex-start}
-.me{background:var(--main);color:#fff;align-self:flex-end}
-.opts{padding:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
-.opts button{text-align:left;padding:9px 12px;border:1px solid var(--main);background:transparent;color:var(--main);border-radius:18px;cursor:pointer;font:inherit}
-.opts button:hover{background:var(--main);color:#fff}
+.me{background:var(--main);color:var(--on);align-self:flex-end}
+.opts{padding:10px;border-top:1px solid var(--line)}
+.sec-t{font-size:.8rem;font-weight:bold;color:var(--main);margin:8px 4px 2px}
+.sec-t:first-child{margin-top:0}
+.row{display:block;width:100%;min-height:44px;text-align:left;padding:7px 10px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font:inherit}
+.row b{display:block;font-size:.93rem}.row span{display:block;font-size:.8rem;color:var(--mut)}
+button.row:hover{background:var(--bub)}button.row:hover span{color:var(--ink)}
 .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:20px}
+@media (max-width:640px){.two{grid-template-columns:1fr}main{padding:14px}}
 label{display:block;font-weight:bold;margin:10px 0 4px;font-size:.9rem}
-input,select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:var(--bg);color:var(--ink)}
-.btn{padding:9px 16px;border:0;border-radius:6px;background:var(--main);color:#fff;cursor:pointer;font:inherit;margin-top:12px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--mut);border-radius:6px;font:inherit;background:var(--bg);color:var(--ink)}
+[aria-invalid=true]{border:2px solid var(--err)}
+.btn{padding:10px 16px;min-height:44px;border:1px solid var(--main);border-radius:6px;background:var(--main);color:var(--on);cursor:pointer;font:inherit;margin-top:12px}
 .btn:hover{background:var(--main-d)}
-.btn.sec{background:transparent;color:var(--main);border:1px solid var(--main)}
+.btn.sec{background:transparent;color:var(--main)}
 .msg{margin-top:10px;font-size:.9rem;min-height:1.2em}
 .msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
 .count{font-size:.8rem;color:var(--mut);text-align:right}
+.prev{border:1px dashed var(--mut);border-radius:8px;padding:10px;align-self:start}
+.prev .m{max-width:100%;margin-top:8px}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-.tag{padding:2px 8px;border-radius:10px;font-size:.78rem;border:1px solid var(--line)}
+td small{color:var(--mut)}
+.tag{padding:2px 8px;border-radius:10px;font-size:.78rem;border:1px solid var(--line);white-space:nowrap}
 .tag.on{color:var(--ok);border-color:var(--ok)}.tag.off{color:var(--mut)}
-.row-btn{padding:4px 10px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:5px;cursor:pointer;font:inherit;font-size:.82rem;margin-right:4px}
+.row-btn{padding:6px 10px;min-height:36px;border:1px solid var(--mut);background:transparent;color:var(--ink);border-radius:5px;cursor:pointer;font:inherit;font-size:.82rem;margin:2px 4px 2px 0}
 .bar{height:8px;background:var(--main);border-radius:4px;min-width:2px}
+.head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:8px}
+.head h2{margin:0}.head select{width:auto}
+.hl{outline:4px solid var(--hl)!important;outline-offset:3px;border-radius:6px}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:380px;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header>
-  <h1>EduBot – Prototipo</h1>
+  <h1>EduBot – Prototipo final</h1>
   <nav role="tablist" aria-label="Vistas del prototipo">
-    <button role="tab" id="t1" aria-selected="true">Chat del apoderado (P1)</button>
-    <button role="tab" id="t2" aria-selected="false">Panel de soporte (P2)</button>
+    <button role="tab" id="t1" aria-controls="v1" aria-selected="true">Chat del apoderado (P1)</button>
+    <button role="tab" id="t2" aria-controls="v2" aria-selected="false" tabindex="-1">Panel de soporte (P2)</button>
+    <button role="tab" id="t3" aria-controls="v3" aria-selected="false" tabindex="-1">Especificaciones</button>
   </nav>
 </header>
 <main>
 
 <!-- P1: simulador de chat -->
-<section id="v1">
-  <p class="note">Simula el menú de WhatsApp. Solo se guarda la opción elegida (contador); nunca el número de teléfono.</p>
-  <div class="phone">
+<section id="v1" role="tabpanel" aria-labelledby="t1">
+  <p class="note">Simula la lista de opciones de WhatsApp con datos de ejemplo. Solo se guardan la opción elegida y la fecha; nunca el número de teléfono.</p>
+  <div class="phone" id="phone">
     <div class="phone-h">EduBot · Escuela</div>
-    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="msgs" id="msgs" aria-live="polite" tabindex="0" aria-label="Conversación"></div>
     <div class="opts" id="opts"></div>
   </div>
 </section>
 
 <!-- P2: panel de soporte -->
-<section id="v2" hidden>
-  <div id="login" class="box" style="max-width:360px;margin:0 auto">
+<section id="v2" role="tabpanel" aria-labelledby="t2" hidden>
+  <form id="login" class="box" style="max-width:360px;margin:0 auto" novalidate>
     <h2>Ingreso de soporte</h2>
     <p class="note">Demo: usuario <b>soporte</b> · contraseña <b>edubot2026</b></p>
-    <label for="usr">Usuario</label><input id="usr" autocomplete="off">
-    <label for="pwd">Contraseña</label><input id="pwd" type="password">
+    <label for="usr">Usuario</label><input id="usr" autocomplete="off" aria-describedby="lMsg">
+    <label for="pwd">Contraseña</label><input id="pwd" type="password" aria-describedby="lMsg">
     <button class="btn" id="bLogin">Ingresar</button>
     <div class="msg" id="lMsg" role="alert"></div>
-  </div>
+  </form>
 
   <div id="panel" hidden>
-    <div class="box">
+    <form class="box" id="form" novalidate>
       <h2 id="fTitle">Agregar pregunta frecuente</h2>
-      <label for="fq">Pregunta (opción del menú)</label>
-      <input id="fq" maxlength="60"><div class="count"><span id="cq">0</span>/60</div>
-      <label for="fa">Respuesta</label>
-      <textarea id="fa" rows="4" maxlength="400"></textarea><div class="count"><span id="ca">0</span>/400</div>
-      <label for="fc">Categoría</label>
-      <select id="fc"><option>Matrícula</option><option>Horarios</option><option>Beneficios</option><option>Otros</option></select>
+      <div class="two">
+        <div>
+          <label for="ft">Título de la opción</label>
+          <input id="ft" maxlength="24" aria-describedby="fMsg"><div class="count"><span id="ct">0</span>/24</div>
+          <label for="fq">Pregunta (descripción)</label>
+          <input id="fq" maxlength="72" aria-describedby="fMsg"><div class="count"><span id="cq">0</span>/72</div>
+          <label for="fa">Respuesta</label>
+          <textarea id="fa" rows="4" maxlength="400" aria-describedby="fMsg"></textarea><div class="count"><span id="ca">0</span>/400</div>
+          <label for="fc">Categoría</label>
+          <select id="fc"><option>Matrícula</option><option>Horarios</option><option>Beneficios</option><option>Otros</option></select>
+        </div>
+        <div class="prev" id="prev">
+          <div class="note" style="margin:0 0 6px">Vista previa en WhatsApp</div>
+          <div class="sec-t" id="pc"></div>
+          <div class="row"><b id="pt"></b><span id="pq"></span></div>
+          <div class="m bot" id="pa"></div>
+        </div>
+      </div>
       <button class="btn" id="bSave">Guardar</button>
-      <button class="btn sec" id="bCancel" hidden>Cancelar edición</button>
+      <button class="btn sec" id="bCancel" type="button" hidden>Cancelar edición</button>
       <div class="msg" id="fMsg" role="alert"></div>
+    </form>
+
+    <div class="box" id="boxF">
+      <div class="head"><h2>Preguntas frecuentes</h2><span class="note" style="margin:0" id="act"></span></div>
+      <div class="msg err" id="tMsg" role="alert" style="margin:0"></div>
+      <div class="tw"><table><thead><tr><th>Opción</th><th>Categoría</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tbF"></tbody></table></div>
     </div>
 
-    <div class="box">
-      <h2>Preguntas frecuentes</h2>
-      <div class="tw"><table><thead><tr><th>Pregunta</th><th>Categoría</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tbF"></tbody></table></div>
-    </div>
-
-    <div class="box">
-      <h2>Ranking de consultas</h2>
-      <div class="tw"><table><thead><tr><th>Pregunta</th><th>Consultas</th><th></th></tr></thead><tbody id="tbR"></tbody></table></div>
+    <div class="box" id="boxR">
+      <div class="head"><h2>Ranking de consultas</h2>
+        <select id="per" aria-label="Periodo del ranking"><option value="7">Últimos 7 días</option><option value="30">Últimos 30 días</option><option value="0" selected>Todo el periodo</option></select></div>
+      <div class="tw"><table><thead><tr><th>Opción</th><th>Consultas</th><th>Última</th><th></th></tr></thead><tbody id="tbR"></tbody></table></div>
     </div>
     <button class="btn sec" id="bOut">Cerrar sesión</button>
+    <button class="btn sec" id="bReset">Restablecer datos de ejemplo</button>
+  </div>
+</section>
+
+<!-- Relación entre especificaciones e interfaz -->
+<section id="v3" role="tabpanel" aria-labelledby="t3" hidden>
+  <div class="box">
+    <h2>Especificaciones y su lugar en la interfaz</h2>
+    <p class="note">Presione «Ver» para ir al elemento de la interfaz que cumple cada especificación; quedará destacado. Los elementos del panel requieren iniciar sesión.</p>
+    <div class="tw"><table><thead><tr><th>Código</th><th>Especificación</th><th>Elemento de la interfaz</th><th></th></tr></thead><tbody id="tbS"></tbody></table></div>
   </div>
 </section>
 </main>
 
+<dialog id="dlg" aria-labelledby="dTxt"><p id="dTxt" style="margin:0"></p>
+  <button class="btn" id="dYes">Confirmar</button> <button class="btn sec" id="dNo">Cancelar</button></dialog>
+
 <script>
+// ---------- Límites de la lista interactiva de WhatsApp ----------
+var MAX_OPC=10; // título: 24 caracteres; descripción: 72 (atributo maxlength)
+
 // ---------- Datos (D1 preguntas frecuentes, D2 consultas) ----------
-var KEY='edubot_proto_v1';
-var seed=[
- {id:1,q:'¿Cómo me matriculo?',a:'La matrícula se realiza en secretaría entre el 1 y el 15 de diciembre. Lleve cédula del apoderado y certificado de nacimiento del estudiante.',c:'Matrícula',on:true,n:0},
- {id:2,q:'¿Cuál es el horario de clases?',a:'Lunes a jueves de 8:00 a 15:30 y viernes de 8:00 a 13:00.',c:'Horarios',on:true,n:0},
- {id:3,q:'¿Cómo pido la beca de alimentación?',a:'Complete el formulario de JUNAEB en secretaría. Debe presentarlo antes del 30 de marzo.',c:'Beneficios',on:true,n:0},
- {id:4,q:'¿Cuándo es la reunión de apoderados?',a:'Se informa por el cuaderno de comunicaciones con una semana de anticipación.',c:'Otros',on:true,n:0}
-];
+var KEY='edubot_proto_v2',CATS=['Matrícula','Horarios','Beneficios','Otros'];
+var seed={faq:[
+ {id:1,t:'Matrícula',q:'¿Cómo me matriculo?',a:'La matrícula se realiza en secretaría entre el 1 y el 15 de diciembre. Lleve cédula del apoderado y certificado de nacimiento del estudiante.',c:'Matrícula',on:true},
+ {id:2,t:'Horario de clases',q:'¿Cuál es el horario de clases?',a:'Lunes a jueves de 8:00 a 15:30 y viernes de 8:00 a 13:00.',c:'Horarios',on:true},
+ {id:3,t:'Beca de alimentación',q:'¿Cómo pido la beca de alimentación?',a:'Complete el formulario de JUNAEB en secretaría. Debe presentarlo antes del 30 de marzo.',c:'Beneficios',on:true},
+ {id:4,t:'Reunión de apoderados',q:'¿Cuándo es la reunión de apoderados?',a:'Se informa por el cuaderno de comunicaciones con una semana de anticipación.',c:'Otros',on:true}
+],log:[]}; // log: {id: opción elegida, f: fecha}
 var db;
 function load(){try{var s=localStorage.getItem(KEY);db=s?JSON.parse(s):null}catch(e){db=null}
- if(!db||!db.length)db=JSON.parse(JSON.stringify(seed))}
+ if(!db||!db.faq||!db.log)db=JSON.parse(JSON.stringify(seed))}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
 load();
 var $=function(i){return document.getElementById(i)};
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function activas(){return db.faq.filter(function(x){return x.on})}
+function byId(id){return db.faq.find(function(i){return i.id==id})}
 
-// ---------- Pestañas ----------
+// ---------- Confirmación ----------
+function ask(txt,fn){$('dTxt').textContent=txt;$('dYes').onclick=function(){$('dlg').close();fn()};$('dlg').showModal();$('dNo').focus()}
+$('dNo').onclick=function(){$('dlg').close()};
+
+// ---------- Pestañas (también con flechas del teclado) ----------
 function tab(n){
- $('v1').hidden=n!==1;$('v2').hidden=n!==2;
- $('t1').setAttribute('aria-selected',n===1);$('t2').setAttribute('aria-selected',n===2);
+ [1,2,3].forEach(function(i){$('v'+i).hidden=i!==n;$('t'+i).setAttribute('aria-selected',i===n);$('t'+i).tabIndex=i===n?0:-1});
  if(n===1)renderMenu();
+ if(n===2&&!$('panel').hidden)renderAdmin();
 }
-$('t1').onclick=function(){tab(1)};$('t2').onclick=function(){tab(2)};
+[1,2,3].forEach(function(i){$('t'+i).onclick=function(){tab(i)};
+ $('t'+i).onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var k=(i-1+d+3)%3+1;tab(k);$('t'+k).focus()}});
 
 // ---------- P1: chat (flujos 1-7) ----------
 function addMsg(t,cls){var d=document.createElement('div');d.className='m '+cls;d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=1e6}
 function renderMenu(){
  var o=$('opts');o.innerHTML='';
- db.filter(function(x){return x.on}).forEach(function(x){
-  var b=document.createElement('button');b.textContent=x.q;b.onclick=function(){pick(x.id)};o.appendChild(b)});
- if(!o.children.length){var p=document.createElement('div');p.className='note';p.textContent='No hay opciones disponibles. Acuda a secretaría.';o.appendChild(p)}
+ CATS.forEach(function(c){
+  var l=activas().filter(function(x){return x.c===c});if(!l.length)return;
+  var h=document.createElement('div');h.className='sec-t';h.textContent=c;o.appendChild(h);
+  l.forEach(function(x){var b=document.createElement('button');b.className='row';b.innerHTML='<b>'+esc(x.t)+'</b><span>'+esc(x.q)+'</span>';b.onclick=function(){pick(x.id)};o.appendChild(b)})});
+ if(!o.children.length)o.innerHTML='<div class="note" style="margin:0">No hay opciones disponibles. Acuda a secretaría.</div>';
 }
 function pick(id){
- var x=db.find(function(i){return i.id===id});
- addMsg(x.q,'me');            // 1-2: opción elegida llega al bot
- x.n++;save();                 // 5: registra la consulta (solo contador)
- setTimeout(function(){addMsg(x.a,'bot');addMsg('¿Necesita algo más? Elija otra opción del menú.','bot')},350); // 3,4,6,7
+ var x=byId(id);
+ addMsg(x.t,'me');                                    // 1-2: la opción elegida llega al bot
+ db.log.push({id:x.id,f:new Date().toISOString()});save(); // 5: registra opción y fecha
+ setTimeout(function(){addMsg(x.a,'bot');addMsg('¿Necesita algo más? Elija otra opción. Si su consulta no está en la lista, acuda a secretaría.','bot')},350); // 3,4,6,7
 }
-addMsg('Hola, soy EduBot. Elija una opción del menú para ver la respuesta.','bot');renderMenu();
+addMsg('Hola, soy EduBot. Elija una opción de la lista para ver la respuesta.','bot');renderMenu();
 
-// ---------- P2: login (flujos 8, 11) ----------
-var fails=0,lockUntil=0;
-$('bLogin').onclick=function(){
- var m=$('lMsg');m.className='msg err';
- if(Date.now()<lockUntil){m.textContent='Acceso bloqueado. Espere '+Math.ceil((lockUntil-Date.now())/1000)+' s.';return}
+// ---------- P2: ingreso (flujos 8, 11) ----------
+var fails=0,lockUntil=0,timer=null,pend=null;
+function locked(){var s=Math.ceil((lockUntil-Date.now())/1000);
+ if(s>0){$('lMsg').className='msg err';$('lMsg').textContent='3 intentos fallidos. Podrá intentar de nuevo en '+s+' s.';$('bLogin').disabled=true;return}
+ clearInterval(timer);$('bLogin').disabled=false;$('lMsg').textContent='Ya puede intentar de nuevo.'}
+$('login').onsubmit=function(e){
+ e.preventDefault();var m=$('lMsg');m.className='msg err';
+ if(Date.now()<lockUntil)return;
  var u=$('usr').value.trim(),p=$('pwd').value;
- if(!u||!p){m.textContent='Complete usuario y contraseña.';return}
- if(u==='soporte'&&p==='edubot2026'){fails=0;m.textContent='';$('login').hidden=true;$('panel').hidden=false;$('pwd').value='';renderAdmin();return}
- fails++;
- if(fails>=3){lockUntil=Date.now()+30000;fails=0;m.textContent='3 intentos fallidos. Acceso bloqueado por 30 segundos.'}
+ if(!u||!p){m.textContent='Complete usuario y contraseña.';$(u?'pwd':'usr').focus();return}
+ if(u==='soporte'&&p==='edubot2026'){fails=0;m.textContent='';$('login').hidden=true;$('panel').hidden=false;$('pwd').value='';resetForm();renderAdmin();if(pend){mark(pend);pend=null}return}
+ fails++;$('pwd').value='';
+ if(fails>=3){lockUntil=Date.now()+30000;fails=0;locked();timer=setInterval(locked,1000)}
  else m.textContent='Usuario o contraseña incorrectos. Intentos restantes: '+(3-fails)+'.';
 };
-$('bOut').onclick=function(){$('panel').hidden=true;$('login').hidden=false;$('usr').value='';$('lMsg').textContent=''};
+$('bOut').onclick=function(){$('panel').hidden=true;$('login').hidden=false;$('usr').value='';$('lMsg').textContent='';$('fMsg').textContent='';$('usr').focus()};
 
-// ---------- P2: CRUD preguntas (flujos 9, 12) ----------
+// ---------- P2: preguntas (flujos 9, 12) ----------
 var editId=null;
-function count(){$('cq').textContent=$('fq').value.length;$('ca').textContent=$('fa').value.length}
-$('fq').oninput=count;$('fa').oninput=count;
-$('bSave').onclick=function(){
- var q=$('fq').value.trim(),a=$('fa').value.trim(),c=$('fc').value,m=$('fMsg');m.className='msg err';
- if(!q||!a){m.textContent='La pregunta y la respuesta son obligatorias.';return}
- if(q.length<5){m.textContent='La pregunta debe tener al menos 5 caracteres.';return}
- if(db.some(function(x){return x.q.toLowerCase()===q.toLowerCase()&&x.id!==editId})){m.textContent='Ya existe una pregunta igual.';return}
- if(editId){var x=db.find(function(i){return i.id===editId});x.q=q;x.a=a;x.c=c}
- else db.push({id:Date.now(),q:q,a:a,c:c,on:true,n:0});
- save();m.className='msg ok';m.textContent=editId?'Pregunta actualizada.':'Pregunta agregada.';resetForm(true);renderAdmin();
+function prev(){
+ $('ct').textContent=$('ft').value.length;$('cq').textContent=$('fq').value.length;$('ca').textContent=$('fa').value.length;
+ $('pc').textContent=$('fc').value;$('pt').textContent=$('ft').value||'Título de la opción';$('pq').textContent=$('fq').value||'Pregunta';$('pa').textContent=$('fa').value||'Respuesta que recibirá el apoderado'}
+['ft','fq','fa','fc'].forEach(function(i){$(i).oninput=function(){this.removeAttribute('aria-invalid');prev()}});
+function bad(i,t){$('fMsg').className='msg err';$('fMsg').textContent=t;$(i).setAttribute('aria-invalid','true');$(i).focus()}
+function limite(){return 'WhatsApp admite un máximo de '+MAX_OPC+' opciones activas. Desactive otra antes de continuar.'}
+$('form').onsubmit=function(e){
+ e.preventDefault();['ft','fq','fa'].forEach(function(i){$(i).removeAttribute('aria-invalid')});
+ var t=$('ft').value.trim(),q=$('fq').value.trim(),a=$('fa').value.trim(),c=$('fc').value,m=$('fMsg');
+ if(!t)return bad('ft','Falta el título de la opción.');
+ if(!q)return bad('fq','Falta la pregunta.');
+ if(q.length<5)return bad('fq','La pregunta debe tener al menos 5 caracteres.');
+ if(!a)return bad('fa','Falta la respuesta.');
+ var dup=function(k,v){return db.faq.some(function(x){return x[k].toLowerCase()===v.toLowerCase()&&x.id!==editId})};
+ if(dup('t',t))return bad('ft','Ya existe una opción con ese título.');
+ if(dup('q',q))return bad('fq','Ya existe una pregunta igual.');
+ if(!editId&&activas().length>=MAX_OPC){m.className='msg err';m.textContent=limite();return}
+ if(editId){var x=byId(editId);x.t=t;x.q=q;x.a=a;x.c=c}
+ else db.faq.push({id:Date.now(),t:t,q:q,a:a,c:c,on:true});
+ save();m.className='msg ok';m.textContent=editId?'Pregunta actualizada.':'Pregunta agregada.';resetForm();renderAdmin();
 };
 $('bCancel').onclick=function(){resetForm();$('fMsg').textContent=''};
-function resetForm(keepMsg){editId=null;$('fq').value='';$('fa').value='';$('fTitle').textContent='Agregar pregunta frecuente';$('bCancel').hidden=true;count()}
+function resetForm(){editId=null;['ft','fq','fa'].forEach(function(i){$(i).value='';$(i).removeAttribute('aria-invalid')});$('fTitle').textContent='Agregar pregunta frecuente';$('bCancel').hidden=true;prev()}
 function renderAdmin(){
- $('tbF').innerHTML=db.map(function(x){return '<tr><td>'+esc(x.q)+'</td><td>'+esc(x.c)+'</td><td><span class="tag '+(x.on?'on':'off')+'">'+(x.on?'Activa':'Inactiva')+'</span></td><td>'+
-  '<button class="row-btn" data-e="'+x.id+'">Editar</button><button class="row-btn" data-t="'+x.id+'">'+(x.on?'Desactivar':'Activar')+'</button></td></tr>'}).join('');
- var max=Math.max.apply(null,db.map(function(x){return x.n}).concat([1]));
- $('tbR').innerHTML=db.slice().sort(function(a,b){return b.n-a.n}).map(function(x){return '<tr><td>'+esc(x.q)+'</td><td>'+x.n+'</td><td style="width:35%"><div class="bar" style="width:'+(x.n/max*100)+'%"></div></td></tr>'}).join('');
+ $('act').textContent=activas().length+' de '+MAX_OPC+' opciones activas';
+ $('tbF').innerHTML=db.faq.map(function(x){return '<tr><td>'+esc(x.t)+'<br><small>'+esc(x.q)+'</small></td><td>'+esc(x.c)+'</td><td><span class="tag '+(x.on?'on':'off')+'">'+(x.on?'Activa':'Inactiva')+'</span></td><td>'+
+  '<button class="row-btn" data-e="'+x.id+'" aria-label="Editar '+esc(x.t).replace(/"/g,'&quot;')+'">Editar</button><button class="row-btn" data-t="'+x.id+'">'+(x.on?'Desactivar':'Activar')+'</button></td></tr>'}).join('');
+ var d=+$('per').value,min=d?Date.now()-d*864e5:0;
+ var r=db.faq.map(function(x){var l=db.log.filter(function(g){return g.id===x.id&&Date.parse(g.f)>=min});
+  return {t:x.t,n:l.length,u:l.length?new Date(l[l.length-1].f).toLocaleDateString('es-CL'):'–'}}).sort(function(a,b){return b.n-a.n});
+ var max=Math.max(1,r[0]?r[0].n:0);
+ $('tbR').innerHTML=r.map(function(x){return '<tr><td>'+esc(x.t)+'</td><td>'+x.n+'</td><td>'+x.u+'</td><td style="width:30%"><div class="bar" style="width:'+(x.n/max*100)+'%"></div></td></tr>'}).join('');
 }
+$('per').onchange=renderAdmin;
 $('tbF').onclick=function(e){
- var ed=e.target.getAttribute('data-e'),tg=e.target.getAttribute('data-t');
- if(ed){var x=db.find(function(i){return i.id==ed});editId=x.id;$('fq').value=x.q;$('fa').value=x.a;$('fc').value=x.c;$('fTitle').textContent='Editar pregunta frecuente';$('bCancel').hidden=false;count();$('fq').focus()}
- if(tg){var y=db.find(function(i){return i.id==tg});
-  if(y.on&&!confirm('¿Desactivar esta pregunta? Dejará de aparecer en el menú del chat.'))return;
-  y.on=!y.on;save();renderAdmin()}
+ var ed=e.target.getAttribute('data-e'),tg=e.target.getAttribute('data-t');$('tMsg').textContent='';
+ if(ed){var x=byId(ed);resetForm();editId=x.id;$('ft').value=x.t;$('fq').value=x.q;$('fa').value=x.a;$('fc').value=x.c;$('fTitle').textContent='Editar pregunta frecuente';$('bCancel').hidden=false;$('fMsg').textContent='';prev();$('ft').focus()}
+ if(tg){var y=byId(tg);
+  if(y.on)ask('¿Desactivar «'+y.t+'»? Dejará de aparecer en el chat. Podrá activarla de nuevo cuando quiera.',function(){y.on=false;save();renderAdmin()});
+  else if(activas().length>=MAX_OPC)$('tMsg').textContent=limite();
+  else{y.on=true;save();renderAdmin()}}
 };
+$('bReset').onclick=function(){ask('¿Restablecer los datos de ejemplo? Se perderán los cambios y las consultas registradas en este navegador.',function(){db=JSON.parse(JSON.stringify(seed));save();resetForm();$('fMsg').textContent='';renderAdmin()})};
+
+// ---------- Especificaciones y su elemento de interfaz ----------
+var spec=[
+ ['RF1','El apoderado consulta eligiendo una opción, sin escribir.','Lista de opciones agrupada por categoría',1,'opts'],
+ ['RF2','El bot entrega de inmediato la respuesta asociada a la opción.','Mensajes de la conversación',1,'msgs'],
+ ['RF3','El soporte ingresa con usuario y contraseña.','Formulario de ingreso con bloqueo tras 3 intentos',2,'login'],
+ ['RF4','El soporte agrega y edita preguntas sin tocar la base de datos.','Formulario con contadores y vista previa',2,'form'],
+ ['RF5','El soporte activa o desactiva preguntas sin borrarlas.','Tabla con estado y botones, con confirmación',2,'boxF'],
+ ['RF6','El sistema registra la opción y la fecha, y muestra las más solicitadas.','Ranking con filtro por periodo y última consulta',2,'boxR'],
+ ['RNF1','El menú respeta los límites de WhatsApp: 10 opciones, título de 24 y descripción de 72 caracteres.','Contadores del formulario y de opciones activas',2,'form'],
+ ['RNF2','No se guarda el teléfono ni la identidad del apoderado.','Aviso sobre el chat',1,'nPriv'],
+ ['RNF3','La interfaz es legible y se puede usar con teclado y en celular.','Contraste, foco visible y diseño adaptable en las tres vistas',3,'tbS'],
+ ['RNF4','Si el bot no resuelve la consulta, se mantiene la atención en secretaría.','Mensaje de cierre tras cada respuesta',1,'msgs']
+];
+document.querySelector('#v1 .note').id='nPriv';
+$('tbS').innerHTML=spec.map(function(s,i){return '<tr><td><b>'+s[0]+'</b></td><td>'+s[1]+'</td><td>'+s[2]+'</td><td><button class="row-btn" data-s="'+i+'" aria-label="Ver '+s[0]+'">Ver</button></td></tr>'}).join('');
+function mark(id){var el=$(id);document.querySelectorAll('.hl').forEach(function(x){x.classList.remove('hl')});el.classList.add('hl');el.scrollIntoView({block:'center'});setTimeout(function(){el.classList.remove('hl')},4000)}
+$('tbS').onclick=function(e){var i=e.target.getAttribute('data-s');if(i===null)return;var s=spec[i];pend=null;tab(s[3]);
+ if(s[4]==='login'&&$('login').hidden)return mark('bOut');
+ if(s[3]===2&&s[4]!=='login'&&$('panel').hidden){pend=s[4];$('lMsg').className='msg';$('lMsg').textContent='Ingrese para ver el elemento de '+s[0]+'.';$('usr').focus();return}
+ mark(s[4])};
 </script>
 </body>
 </html>
